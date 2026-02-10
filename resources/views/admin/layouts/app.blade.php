@@ -1,0 +1,5 @@
+@include('admin.common.head')
+@include('admin.common.topbar')
+@include('admin.common.sidebar')
+@yield('main-content')
+@include('admin.common.footer')
