@@ -16,10 +16,12 @@ class StudentController extends Controller
 {
     public function index()
     {
-         $students = Student::with([
+         $students = User::with([
         'activeRoom.room',
         'pendingRoom.room'
-    ])->get();
+    ])->where('role', 'student')
+    ->latest()
+    ->get();
 
     return view('admin.students.index', compact('students'));
     }

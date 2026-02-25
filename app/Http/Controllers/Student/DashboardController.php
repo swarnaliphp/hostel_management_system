@@ -18,11 +18,16 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        // ✅ Room Assignment (user-based)
-       $approvedAssignment = RoomAssignment::with('room')
+       // ✅ Approved room
+$approvedAssignment = RoomAssignment::with('room')
     ->where('user_id', $user->id)
-    ->orderByRaw("FIELD(status, 'active', 'pending')")
+    ->where('status', 'approved')
     ->first();
+
+// ✅ Pending request (boolean)
+$pendingAssignment = RoomAssignment::where('user_id', $user->id)
+    ->where('status', 'pending')
+    ->exists();
 
 
             
@@ -82,6 +87,7 @@ class DashboardController extends Controller
 // ]);
     return view('student.dashboard', compact(
         'approvedAssignment',
+        'pendingAssignment',
         'dueFees',
         'attendancePercentage',
         'unpaidFees',

@@ -143,60 +143,34 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // })->middleware(['auth', 'active', 'role:admin'])->name('admin.dashboard');
 
 
-  Route::prefix('admin')->name('admin.')->group(function () {
-
-    // Admin Login (PUBLIC)
-    Route::get('/login', [AdminAuthController::class, 'login'])
-        ->name('login');
-
-    Route::post('/login', [AdminAuthController::class, 'authenticate'])
-        ->name('login.submit');
-
-    // Protected Admin Routes
-    Route::middleware('admin')->group(function () {
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'verified', 'role:admin'])
+    ->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::post('/logout', [AdminAuthController::class, 'logout'])
-            ->name('logout');
+        Route::resource('students', StudentController::class)->except(['show']);
+        Route::get('/students/{user}', [StudentController::class, 'show'])->name('students.show');
 
-         Route::get('/students', [StudentController::class, 'index'])
-        ->name('students.index');
+        Route::resource('staff', StaffController::class);
+        Route::resource('categories', CategoryController::class);
+        Route::resource('rooms', RoomController::class);
+        Route::resource('fees', FeeController::class);
 
-        
-          Route::get('/rooms', [RoomController::class, 'index'])
-        ->name('rooms.index');
-        
-        Route::get('/staffs', [StaffController::class, 'index'])
-        ->name('staff.index');
+        Route::get('/leaves', [LeaveApprovalController::class, 'index'])->name('leaves.index');
+        Route::post('/leaves/{leave}/approve', [LeaveApprovalController::class, 'approve'])->name('leaves.approve');
+        Route::post('/leaves/{leave}/reject', [LeaveApprovalController::class, 'reject'])->name('leaves.reject');
 
-         Route::get('/fees', [FeeController::class, 'index'])
-        ->name('fees.index');
-
-         Route::get('/leaves', [LeaveApprovalController::class, 'index'])
-        ->name('leaves.index');
-         Route::get('/categories', [CategoryController::class, 'index'])
-        ->name('categories.index');
-
-         Route::resource('categories', CategoryController::class);
-
-         Route::resource('rooms', RoomController::class);
-
-            Route::get('/room-requests', [AdminRoomApprovalController::class, 'index'])
-                ->name('rooms.requests');
-
-            Route::put('/room-requests/{assignment}/approve',
-                [AdminRoomApprovalController::class, 'approve'])
-                ->name('rooms.approve');
-
-            Route::put('/room-requests/{assignment}/reject',
-                [AdminRoomApprovalController::class, 'reject'])
-                ->name('rooms.reject');
+        Route::get('/room-requests', [AdminRoomApprovalController::class, 'index'])->name('room.requests');
+        Route::put('/room-requests/{assignment}/approve', [AdminRoomApprovalController::class, 'approve'])->name('room.approve');
+        Route::put('/room-requests/{assignment}/reject', [AdminRoomApprovalController::class, 'reject'])->name('room.reject');
     });
 
-        });
+
     });
+
 
     /*
     |--------------------------------------------------------------------------
@@ -269,6 +243,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         });
 
+
+        Route::post('/student/rooms/start-apply/{room}',[StudentRoomController::class, 'startApply'])
+             ->name('student.rooms.startApply');
+             
        Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::get('/student/register/{room}', 
@@ -279,8 +257,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 [ProfileController::class, 'store']
             )->name('student.profile.store');
 
-            Route::post('/student/rooms/start-apply/{room}',[StudentRoomController::class, 'startApply'])
-            ->name('student.rooms.startApply');
+            // Route::post('/student/rooms/start-apply/{room}',[StudentRoomController::class, 'startApply'])
+            // ->name('student.rooms.startApply');
 
 });
  

@@ -26,7 +26,7 @@ class ProfileController extends Controller
         'course'           => 'required|string|max:255',
         'contact'          => 'required|string|max:10',
         'guardian_contact' => 'required|string|max:10',
-        'photo'            => 'nullable|image|max:2048',
+        'photo'            => 'nullable|image',
     ]);
 
     // 🔥 STEP 1: Prepare data

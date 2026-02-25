@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
         'role'   => \App\Http\Middleware\RoleMiddleware::class,
         'active' => \App\Http\Middleware\ActiveUserMiddleware::class,
-        'admin' => \App\Http\Middleware\AdminAuth::class,
+        // 'admin' => \App\Http\Middleware\AdminAuth::class,
          
     ]);
     })

@@ -16,14 +16,14 @@ class AdminAuth
      */
     public function handle(Request $request, Closure $next): Response
     {
-          if (!Auth::check()) {
-            return redirect()->route('admin.login');
-        }
+        //   if (!Auth::check()) {
+        //     return redirect()->route('admin.login');
+        // }
 
-        if (Auth::user()->role !== 'admin') {
-            Auth::logout();
-            return redirect()->route('admin.login');
-        }
+        // if (Auth::user()->role !== 'admin') {
+        //     Auth::logout();
+        //     return redirect()->route('admin.login');
+        // }
         return $next($request);
     }
 }

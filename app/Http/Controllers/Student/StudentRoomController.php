@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Room;
+use App\Models\Student;
 use App\Models\RoomAssignment;
 use Illuminate\Support\Facades\Auth;
 
@@ -59,23 +60,33 @@ return view('student.dashboard', compact(
 
 public function startApply(Room $room)
 {
-    $userId = auth()->id();
+    // Check if student profile exists
+    $student = Student::where('user_id', auth()->id())->first();
 
-    $existing = RoomAssignment::where('user_id', $userId)
-        ->whereIn('status', ['pending', 'approved'])
-        ->first();
-
-    if ($existing) {
-        return back()->with('error', 'You already have an active request.');
+    if (! $student) {
+        // 🚀 redirect to registration page
+        return redirect()->route('student.profile.create', $room->id);
     }
 
+    // If already registered, prevent duplicate request
+    $existing = RoomAssignment::where('user_id', auth()->id())
+        ->whereIn('status', ['pending', 'approved'])
+        ->exists();
+
+    if ($existing) {
+        return back()->with('error', 'You already have a room request.');
+    }
+
+    // Create assignment ONLY for registered students
     RoomAssignment::create([
-        'user_id' => $userId,
+        'user_id' => auth()->id(),
         'room_id' => $room->id,
         'status'  => 'pending',
+        'assigned_at' => now(),
     ]);
 
-    return back()->with('success', 'Room request sent. Pending approval.');
+    return redirect()->route('student.dashboard')
+        ->with('success', 'Room request sent for approval.');
 }
 
 

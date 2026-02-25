@@ -21,7 +21,7 @@
                 {{-- Header --}}
                 <div class="card-header bg-dark text-white py-3">
                     <h4 class="mb-0">
-                        <span class="text-warning">Student</span> Registration
+                        <span class="text-warning">Student  Registration</span>
                     </h4>
                     <small class="text-muted">
                         Complete your profile to apply for this room

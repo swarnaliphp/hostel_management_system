@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Room;
 use App\Models\User;
+use App\Models\Student;
 
 class RoomAssignment extends Model
 {
